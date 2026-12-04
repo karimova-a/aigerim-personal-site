@@ -87,7 +87,7 @@ h2.page-title{font-size:clamp(1.5rem,3.5vw,2.1rem);margin-top:3rem}
 .card{padding:1.5rem;transition:transform .25s ease,border-color .25s;transform-style:preserve-3d;will-change:transform}
 .card:hover{border-color:var(--accent)}
 .card>a{text-decoration:none;display:block}
-.card h3,.fact h3{font:700 1.2rem var(--serif);margin:.9rem 0 .4rem}
+.card h2,.card h3,.fact h2,.fact h3{font:700 1.2rem var(--serif);margin:.9rem 0 .4rem}
 .card p,.fact p{margin:0;color:var(--muted);font-size:.98rem}
 .card-icon{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--accent);color:var(--on-accent)}
 .card[hidden]{display:none}
@@ -101,7 +101,7 @@ h2.page-title{font-size:clamp(1.5rem,3.5vw,2.1rem);margin-top:3rem}
 /* ---------- facts + timeline ---------- */
 .facts{display:grid;gap:1.25rem}
 .fact{display:flex;gap:1.1rem;padding:1.4rem 1.5rem;align-items:flex-start}
-.fact h3{margin-top:0}
+.fact h2,.fact h3{margin-top:0}
 .timeline{position:relative;padding-left:2rem}
 .timeline::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--line)}
 .timeline .fact{position:relative}
