@@ -1,2 +1,11 @@
 # Show the site's own 404 page instead of the hosting default.
 ErrorDocument 404 /404.html
+
+# Security headers (safely ignored if the host does not enable mod_headers).
+# The CSP is deliberately narrow: a full script/style CSP would block the inline
+# font loader and the 404 page's inline style (verified by testing).
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+</IfModule>

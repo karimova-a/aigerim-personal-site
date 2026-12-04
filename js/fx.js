@@ -79,7 +79,7 @@
   /* ---- network-graph hero ---- */
   var cv = $(".hero-canvas");
   if (cv && !reduce) {
-    var ctx = cv.getContext("2d"), nodes = [], W = 0, H = 0, mouse = { x: -999, y: -999 }, running = true;
+    var ctx = cv.getContext("2d"), nodes = [], W = 0, H = 0, mouse = { x: -999, y: -999 }, running = true, inView = true, looping = false;
     var color = function () { return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#8DB8EA"; };
     var accent = color();
     var resize = function () {
@@ -89,7 +89,7 @@
       nodes = []; for (var i = 0; i < n; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 });
     };
     var frame = function () {
-      if (!running) return;
+      if (!running || !inView) { looping = false; return; }
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < nodes.length; i++) {
         var a = nodes[i]; a.x += a.vx; a.y += a.vy;
@@ -104,11 +104,16 @@
       }
       requestAnimationFrame(frame);
     };
-    resize(); frame();
+    var kick = function () { if (!looping && running && inView) { looping = true; frame(); } };
+    resize(); kick();
+    /* Pause drawing while the hero is scrolled out of view (saves CPU/battery). */
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { inView = e[0].isIntersecting; kick(); }).observe(cv.parentElement);
+    }
     window.addEventListener("resize", resize);
     cv.parentElement.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
     cv.parentElement.addEventListener("pointerleave", function () { mouse.x = mouse.y = -999; });
     document.addEventListener("themechange", function () { accent = color(); });
-    document.addEventListener("visibilitychange", function () { running = !document.hidden; if (running) frame(); });
+    document.addEventListener("visibilitychange", function () { running = !document.hidden; kick(); });
   }
 })();
