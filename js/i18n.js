@@ -1,10 +1,10 @@
 /*
- * i18n.js — loads translations from lang/<code>.json and applies them
+ * i18n.js — loads translations from lang/<code>.js and applies them
  * to elements carrying a data-i18n attribute.
  *
  * Language priority: ?lang= URL parameter → localStorage("lang")
  * → browser language → English. English text stays in the HTML as a
- * fallback, so the site still works if the JSON fetch fails.
+ * fallback, so the site still works if the translation file fails to load.
  *
  * Supported codes: en, ru, kz, es.
  */
@@ -107,19 +107,18 @@
     }
   }
 
-  /* Fetch one translation file; resolve with {} when it fails so the
-     English markup already in the page stays visible. */
+  /* Load one translation file by injecting lang/<code>.js (a plain script that
+     fills window.I18N[code]). Unlike fetch(), this also works from file://.
+     Resolves with {} on failure so the English markup stays visible. */
   function loadDictionary(code) {
-    return fetch("lang/" + code + ".json")
-      .then(function (res) {
-        if (!res.ok) {
-          throw new Error("HTTP " + res.status);
-        }
-        return res.json();
-      })
-      .catch(function () {
-        return {};
-      });
+    return new Promise(function (resolve) {
+      if (window.I18N && window.I18N[code]) { resolve(window.I18N[code]); return; }
+      var tag = document.createElement("script");
+      tag.src = "lang/" + code + ".js";
+      tag.onload = function () { resolve((window.I18N && window.I18N[code]) || {}); };
+      tag.onerror = function () { resolve({}); };
+      document.head.appendChild(tag);
+    });
   }
 
   /* Each <body> carries data-page="home" etc., so every page can have
@@ -158,7 +157,7 @@
     loadDictionary(code).then(function (dict) {
       applyTranslations(dict);
       applyPageMeta(dict);
-      document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: code } }));
+      document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: code, dict: dict } }));
     });
   }
 

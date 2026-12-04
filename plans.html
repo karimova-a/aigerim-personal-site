@@ -8,11 +8,13 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-page="plans">
   <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
+  <div class="progress" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="header-inner">
@@ -40,6 +42,11 @@
         <button type="button" data-lang="es" aria-pressed="false">ES</button>
       </div>
 
+      <button type="button" class="theme-toggle" aria-label="Switch theme" data-i18n-aria="aria-label:common.theme">
+        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu" data-i18n-aria="aria-label:common.menu">
         <svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16"/>
@@ -52,11 +59,11 @@
   </header>
 
   <main id="main">
-    <h1 class="page-title fade-in" data-i18n="plans.title">Future plans</h1>
-    <p class="page-lede fade-in" data-i18n="plans.lede">What I am working towards.</p>
+    <h1 class="page-title reveal" data-i18n="plans.title">Future plans</h1>
+    <p class="page-lede reveal" data-i18n="plans.lede">What I am working towards.</p>
 
     <div class="facts">
-      <article class="fact fade-in">
+      <article class="fact reveal">
         <span class="card-icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/>
@@ -65,6 +72,24 @@
         <div>
           <h3 data-i18n="plans.main.title">Graduating from university</h3>
           <p data-i18n="plans.main.text">My main goal is to graduate from university.</p>
+        </div>
+      </article>
+      <article class="fact reveal">
+        <span class="card-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></svg>
+        </span>
+        <div>
+          <h3 data-i18n="plans.master.title">Master’s degree</h3>
+          <p data-i18n="plans.master.text">I plan to continue my studies with a master’s degree.</p>
+        </div>
+      </article>
+      <article class="fact reveal">
+        <span class="card-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>
+        </span>
+        <div>
+          <h3 data-i18n="plans.work.title">Work in my field</h3>
+          <p data-i18n="plans.work.text">I want to find work in the field of my studies: information systems.</p>
         </div>
       </article>
     </div>
@@ -76,8 +101,12 @@
       <p data-i18n="footer.privacy">This site does not collect personal data.</p>
     </div>
   </footer>
+  <button type="button" class="to-top" aria-label="Back to top" data-i18n-aria="aria-label:common.top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
 
   <script src="js/i18n.js"></script>
   <script src="js/nav.js"></script>
+  <script src="js/fx.js"></script>
 </body>
 </html>
