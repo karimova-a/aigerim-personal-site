@@ -17,15 +17,19 @@
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
   if (top) top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
 
-  /* ---- reveal on scroll (elements already in view are left alone) ---- */
+  /* ---- reveal on scroll: only elements BELOW the fold are hidden and faded in,
+         so the first screen is never held back (keeps first paint fast) ---- */
   if ("IntersectionObserver" in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { threshold: 0.12 });
     $$(".reveal").forEach(function (el) {
-      if (el.getBoundingClientRect().top < window.innerHeight) { el.classList.add("in"); } else { io.observe(el); }
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add("pre");
+      io.observe(el);
+      el.addEventListener("transitionend", function () { el.classList.remove("pre", "in"); }, { once: true });
     });
-  } else { $$(".reveal").forEach(function (el) { el.classList.add("in"); }); }
+  }
 
   /* ---- card tilt ---- */
   if (!reduce && window.matchMedia("(hover:hover)").matches) {

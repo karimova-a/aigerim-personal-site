@@ -32,7 +32,8 @@ Every translatable element has `data-i18n="key"`. `i18n.js` loads `lang/<code>.j
 Priority: `?lang=` URL parameter, then localStorage `lang`, then browser language, then English.
 
 ## Fonts, icons, licenses
-- Playfair Display, Inter, JetBrains Mono via Google Fonts — SIL Open Font License 1.1.
+- Playfair Display and Inter via Google Fonts (loaded without blocking rendering) — SIL Open Font License 1.1.
+- Monospace text uses the visitor's system monospace font (no download).
 - Icons are hand-written inline SVG paths (no icon library).
 - No third-party images or scripts.
 

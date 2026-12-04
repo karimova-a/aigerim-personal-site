@@ -1,0 +1,2 @@
+# Show the site's own 404 page instead of the hosting default.
+ErrorDocument 404 /404.html
